@@ -1,0 +1,13 @@
+@page
+@model OrdersModel
+@{ ViewData["Title"] = "Заказы"; }
+<h1>Заказы</h1>
+@foreach (var order in Model.Orders) {
+<article><h2>Заказ № @order.Id</h2><p>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm") · @order.AppUser?.FullName</p>
+<table><tr><th>Товар</th><th>Размер</th><th>Количество</th><th>Цена</th><th>Сумма</th></tr>
+@foreach (var line in order.Lines) {
+<tr><td>@line.StockItem?.Product?.Name</td><td>@line.StockItem?.ShoeSize?.Label</td>
+<td>@line.Quantity</td><td>@line.UnitPrice.ToString("0.00")</td><td>@((line.Quantity * line.UnitPrice).ToString("0.00"))</td></tr>
+}
+</table><p>Всего: @order.Lines.Sum(x => x.Quantity * x.UnitPrice).ToString("0.00") руб.</p></article>
+}

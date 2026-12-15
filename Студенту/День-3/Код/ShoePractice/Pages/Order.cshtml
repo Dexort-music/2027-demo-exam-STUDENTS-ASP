@@ -1,0 +1,10 @@
+@page
+@model OrderModel
+@{ ViewData["Title"] = "Оформление заказа"; }
+<h1>Оформление заказа</h1><h2>@Model.Item.Product?.Name</h2>
+<p>Размер: @Model.Item.ShoeSize?.Label. Доступно: @Model.Item.Quantity пар.</p>
+<p>Цена за пару: @Model.UnitPrice.ToString("0.00") руб.</p>
+<form method="post"><div asp-validation-summary="All"></div>
+<input asp-for="Input.StockItemId" type="hidden"><input asp-for="Input.Token" type="hidden">
+<label asp-for="Input.Quantity">Количество пар</label><input asp-for="Input.Quantity" type="number" min="1" max="1000">
+<button>Подтвердить заказ</button> <a asp-page="/Index">Отмена</a></form>

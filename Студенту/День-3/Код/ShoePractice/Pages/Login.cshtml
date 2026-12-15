@@ -1,0 +1,7 @@
+@page
+@model LoginModel
+@{ ViewData["Title"] = "Вход"; }
+<h1>Вход</h1><p>Введите учебный логин: student, manager или admin.</p>
+<form method="post"><div asp-validation-summary="All"></div>
+<label asp-for="Login">Логин</label><input asp-for="Login" autocomplete="username">
+<button>Войти</button></form>

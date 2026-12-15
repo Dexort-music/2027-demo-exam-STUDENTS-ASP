@@ -1,0 +1,45 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Каталог"; }
+<h1>Каталог обуви</h1>
+<form id="filters" method="get" class="filters">
+    <label>Поиск<input asp-for="Search" placeholder="Название или описание"></label>
+    <label>Категория<select asp-for="CategoryId"><option value="">Все категории</option>
+        @foreach (var category in Model.Categories) { <option value="@category.Id">@category.Name</option> }
+    </select></label>
+    <label>Цена<select asp-for="Sort"><option value="asc">По возрастанию</option><option value="desc">По убыванию</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<div id="cards"><partial name="_Cards" model="Model.Cards" /></div>
+@section Scripts {
+<script>
+const form = document.getElementById('filters');
+let timer;
+let controller;
+async function updateCatalog() {
+    if (controller) controller.abort();
+    controller = new AbortController();
+    const request = controller;
+    const parameters = new URLSearchParams(new FormData(form));
+    const url = new URL(location.href);
+    url.search = parameters.toString();
+    history.replaceState(null, '', url);
+    parameters.set('handler', 'Cards');
+    document.getElementById('status').textContent = 'Обновление…';
+    try {
+        const response = await fetch('/?' + parameters, { signal: request.signal });
+        if (!response.ok) throw new Error('Ошибка загрузки');
+        const html = await response.text();
+        if (request !== controller) return;
+        document.getElementById('cards').innerHTML = html;
+        document.getElementById('status').textContent = '';
+    } catch (error) {
+        if (error.name !== 'AbortError' && request === controller)
+            document.getElementById('status').textContent = 'Не удалось обновить каталог. Измените поиск ещё раз.';
+    }
+}
+form.addEventListener('submit', event => { event.preventDefault(); updateCatalog(); });
+form.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(updateCatalog, 400); });
+form.addEventListener('change', () => { clearTimeout(timer); updateCatalog(); });
+</script>
+}

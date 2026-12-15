@@ -1,0 +1,18 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Каталог"; }
+<h1>Каталог обуви</h1>
+<p>Моделей в базе: @Model.Products.Count</p>
+@foreach (var product in Model.Products)
+{
+    var total = product.StockItems.Sum(x => x.Quantity);
+    <article class="@(total <= 3 ? "low" : "")">
+        <h2><a asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a></h2>
+        <p>@product.Category?.Name · @product.Manufacturer</p>
+        <p>Цена: @product.Price.ToString("0.00") руб.</p>
+        <p>Доступно: @total пар — @(total > 5 ? "много" : "мало")</p>
+        <a asp-page="/Products/Edit" asp-route-id="@product.Id">Изменить</a>
+        <a asp-page="/Products/Delete" asp-route-id="@product.Id">Удалить</a>
+    </article>
+}
+@if (Model.Products.Count == 0) { <p>В каталоге пока нет товаров.</p> }

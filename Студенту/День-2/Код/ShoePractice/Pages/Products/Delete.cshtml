@@ -1,0 +1,7 @@
+@page "{id:int}"
+@model ShoePractice.Pages.Products.DeleteModel
+@{ ViewData["Title"] = "Удаление товара"; }
+<h1>Удаление товара</h1><p>Удалить «@Model.Product.Name»?</p>
+<p>Вместе с товаром будут удалены его доступные размеры и остатки.</p>
+<form method="post"><div asp-validation-summary="All"></div>
+<button type="submit">Да, удалить</button> <a asp-page="/Index">Отмена</a></form>

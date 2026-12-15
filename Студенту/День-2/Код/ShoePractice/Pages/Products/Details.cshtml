@@ -1,0 +1,12 @@
+@page "{id:int}"
+@model ShoePractice.Pages.Products.DetailsModel
+@{ ViewData["Title"] = "Просмотр товара"; }
+<h1>@Model.Product.Name</h1>
+<p>@Model.Product.Category?.Name · @Model.Product.Manufacturer</p>
+<p>@Model.Product.Description</p>
+<p>Цена: @Model.Product.Price.ToString("0.00") руб.</p>
+<table><tr><th>Размер</th><th>Доступное количество</th></tr>
+@foreach (var item in Model.Product.StockItems) { <tr><td>@item.ShoeSize?.Label</td><td>@item.Quantity</td></tr> }
+</table>
+<p><a asp-page="/Products/Edit" asp-route-id="@Model.Product.Id">Изменить товар</a>
+<a asp-page="/Index">Назад в каталог</a></p>

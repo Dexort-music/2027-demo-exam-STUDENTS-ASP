@@ -1,0 +1,21 @@
+@model List<ShoePractice.Services.ProductCard>
+<p>Найдено моделей: @Model.Count</p>
+@foreach (var card in Model)
+{
+    <article class="@(card.Quantity <= 3 ? "low" : "")">
+        <h2><a asp-page="/Products/Details" asp-route-id="@card.Product.Id">@card.Product.Name</a></h2>
+        <p>@card.Product.Category?.Name · @card.Product.Manufacturer</p>
+        <p>Цена: @card.Price.ToString("0.00") руб.</p>
+        <p>Доступно: @card.Quantity пар — @(card.Quantity > 5 ? "много" : "мало")</p>
+        @foreach (var item in card.Product.StockItems.Where(x => x.Quantity > 0))
+        {
+            <p>Размер @item.ShoeSize?.Label: @item.Quantity пар
+            <a asp-page="/Order" asp-route-stockId="@item.Id">Заказать этот размер</a></p>
+        }
+        @if (User.IsInRole("Менеджер") || User.IsInRole("Администратор")) {
+            <a asp-page="/Products/Edit" asp-route-id="@card.Product.Id">Изменить</a>
+            <a asp-page="/Products/Delete" asp-route-id="@card.Product.Id">Удалить</a>
+        }
+    </article>
+}
+@if (Model.Count == 0) { <p>Ничего не найдено. Попробуйте другую категорию или слово.</p> }
